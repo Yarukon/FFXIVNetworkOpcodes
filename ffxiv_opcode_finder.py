@@ -854,6 +854,59 @@ class ServerZoneIpcType:
         return False
 
 
+def find_action_effect_decode_branches(func_ea):
+    """Find effect packet opcodes from their field transforms in the decode switch."""
+    func = ida_funcs.get_func(func_ea)
+    decoded = {}
+    cfunc = ida_hexrays.decompile(func.start_ea)
+
+    class Visitor(ctree_visitor_t):
+        def __init__(self):
+            super().__init__(CV_FAST)
+
+        def visit_insn(self, ins):
+            if ins.op != cit_switch:
+                return 0
+
+            for case in ins.cswitch.cases:
+                values = list(case.values)
+                if len(values) != 1:
+                    continue
+
+                body = "\n".join(item.dstr() for item in case.cblock)
+                name = None
+
+                action_id = re.search(r"LODWORD\((\w+)\[3\]\) -= v16", body)
+                if action_id and f"&{action_id.group(1)}[10]" in body:
+                    loop = re.search(r"for \(\s*\w+ = 0;\s*\w+ < (2|4);", body)
+                    if loop:
+                        target_count = int(loop.group(1))
+                        name = f"ActionEffect{target_count}"
+                        action_id_offset, effect_offset = 24, 64
+                else:
+                    action_id = re.search(r"HIDWORD\((\w+)\[3\]\) -= v16", body)
+                    if action_id:
+                        base = re.escape(action_id.group(1))
+                        if re.search(rf"\(char \*\)&{base}\[10\] \+ 2", body) and re.search(r"for \(\s*\w+ = 0;\s*\w+ == 0;", body):
+                            name, target_count, action_id_offset, effect_offset = "UnknownEffect01", 1, 28, 66
+                        elif re.search(rf"\(char \*\)&{base}\[9\] \+ 2", body) and re.search(r"for \(\s*\w+ = 0;\s*\w+ < 0x10;", body):
+                            name, target_count, action_id_offset, effect_offset = "UnknownEffect16", 16, 28, 58
+
+                if name:
+                    decoded[name] = {
+                        "opcode": values[0],
+                        "switch_address": ins.ea,
+                        "case_address": case.ea,
+                        "action_id_offset": action_id_offset,
+                        "effect_offset": effect_offset,
+                        "target_count": target_count,
+                    }
+            return 0
+
+    Visitor().apply_to(cfunc.body, None)
+    return decoded
+
+
 class ClientZoneIpcType:
     def __init__(self, config) -> None:
         self.config = config.content["ClientZoneIpcType"]
@@ -1366,8 +1419,14 @@ def find_mail_result_consts(serverzone, clientzone):
 
 config = ConfigReader()
 print(config.content)
+process_zone_packet_down = config.content["ServerZoneIpcType"]["__init__"]["ProcessZonePacketDown"]
 serverzone = ServerZoneIpcType(config)
 print(serverzone.content)
+action_effect_decode_branches = find_action_effect_decode_branches(process_zone_packet_down)
+for name in ("ActionEffect2", "ActionEffect4", "UnknownEffect01", "UnknownEffect16"):
+    result = action_effect_decode_branches[name]
+    serverzone.content[name] = result["opcode"]
+    print(f'Opcode 0x{result["opcode"]:03x}: {name} (decode case@{result["case_address"]:x})')
 clientzone = ClientZoneIpcType(config)
 print(clientzone.content)
 inventory_action_base = find_inventory_action_base(clientzone)
@@ -1402,7 +1461,13 @@ opcodes = {
     },
 }
 
-debugs = {"ClientCallTable": clientzone.table.content}
+debugs = {
+    "ClientCallTable": clientzone.table.content,
+    "ActionEffectDecodeBranches": {
+        name: action_effect_decode_branches[name]
+        for name in ("ActionEffect2", "ActionEffect4", "UnknownEffect01", "UnknownEffect16")
+    },
+}
 
 
 output_dir = os.path.join(

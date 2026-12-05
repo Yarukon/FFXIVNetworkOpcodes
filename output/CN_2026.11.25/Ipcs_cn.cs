@@ -157,6 +157,10 @@ namespace FFXIVOpcodes.CN
         ContentFinderCommencing = 0x01EE,
         RecordGatheringLog = 0x0109,
         RecruitingPartyCount = 0x0234,
+        ActionEffect2 = 0x00E0,
+        ActionEffect4 = 0x01AF,
+        UnknownEffect01 = 0x012D,
+        UnknownEffect16 = 0x016A,
     };
     
     public enum ClientZoneIpcType : ushort

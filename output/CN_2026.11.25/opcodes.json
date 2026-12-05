@@ -584,6 +584,22 @@
             {
                 "name":"RecruitingPartyCount",
                 "opcode":564
+            },
+            {
+                "name":"ActionEffect2",
+                "opcode":224
+            },
+            {
+                "name":"ActionEffect4",
+                "opcode":431
+            },
+            {
+                "name":"UnknownEffect01",
+                "opcode":301
+            },
+            {
+                "name":"UnknownEffect16",
+                "opcode":362
             }
         ],
         "ClientZoneIpcType":[

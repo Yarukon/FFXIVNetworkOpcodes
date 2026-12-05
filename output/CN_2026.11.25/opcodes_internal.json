@@ -152,7 +152,11 @@
             "QueueInfoState":743,
             "ContentFinderCommencing":494,
             "RecordGatheringLog":265,
-            "RecruitingPartyCount":564
+            "RecruitingPartyCount":564,
+            "ActionEffect2":224,
+            "ActionEffect4":431,
+            "UnknownEffect01":301,
+            "UnknownEffect16":362
         },
         "ClientZoneIpcType":{
             "StandardControlsPivot":108,
