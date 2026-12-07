@@ -1008,6 +1008,10 @@
                 "opcode":423
             },
             {
+                "name":"ContentFinderQueueControl",
+                "opcode":873
+            },
+            {
                 "name":"EventAction1",
                 "opcode":872
             },
