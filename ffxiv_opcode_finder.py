@@ -761,6 +761,7 @@ class ServerZoneIpcType:
         self.content = {}
         self.table = SwitchTable(self.config["__init__"]["ProcessZonePacketDown"])
         del self.config["__init__"]["ProcessZonePacketDown"]
+        self.find_event_resume(self.config["__init__"])
         self.funcs = {}
         for func in self.config["__init__"]:
             if self.config["__init__"][func]:
@@ -784,6 +785,43 @@ class ServerZoneIpcType:
                     func = self.config[name]["Function"]
                     argv = self.config[name]["Param"]
                     self.find_in_simple(func, argv, name)
+
+    def find_event_resume(self, init):
+        # The zone switch merges capacities. The second dispatcher keeps a vtable slot per packet.
+        dispatch = init.pop("ZoneDownVirtualDispatch")
+        groups = (
+            (init.pop("EventResumeCase"), "EventResume{}", (2, 4, 8, 16, 32, 64, 128, 255)),
+            (init.pop("EventResumeNumStrCase"), "EventResume{}Str", (2, 4)),
+        )
+        if not dispatch:
+            return
+        jump = find_next_insn(dispatch, "jmp")
+        info = ida_nalt.get_switch_info(jump)
+        if not info:
+            errors["IndexFailed"].append("ZoneDownVirtualDispatch")
+            return
+        cases = ida_xref.calc_switch_cases(jump, info)
+        targets = {op: cases.targets[i] for i, values in enumerate(cases.cases) for op in values}
+        for case_ea, pattern, capacities in groups:
+            if not case_ea:
+                continue
+            group = {entry["case"] for entry in self.table.content if entry["start"] == case_ea}
+            slots = {}
+            for opcode in group.intersection(targets):
+                tail = find_next_insn(targets[opcode], "jmp", 4)
+                if tail != idc.BADADDR and idc.get_operand_type(tail, 0) == idaapi.o_displ:
+                    slots[idc.get_operand_value(tail, 0)] = opcode
+            # The two string variants have an unrelated packet between their slots.
+            offsets = sorted(slots)
+            if len(group) != len(capacities) or len(slots) != len(capacities) or (
+                len(slots) == 8 and offsets[-1] - offsets[0] != 7 * 8
+            ):
+                errors["IndexFailed"].extend(pattern.format(n) for n in capacities)
+                continue
+            for capacity, offset in zip(capacities, offsets):
+                name = pattern.format(capacity)
+                self.content[name] = slots[offset]
+                print(f"Opcode 0x{slots[offset]:03x}: {name} (vtable+0x{offset:x})")
 
     def find_in_simple(self, func, argv, name):
         if func not in self.funcs:

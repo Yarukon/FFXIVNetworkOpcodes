@@ -10,6 +10,46 @@
     "lists":{
         "ServerZoneIpcType":[
             {
+                "name":"EventResume2",
+                "opcode":263
+            },
+            {
+                "name":"EventResume4",
+                "opcode":407
+            },
+            {
+                "name":"EventResume8",
+                "opcode":421
+            },
+            {
+                "name":"EventResume16",
+                "opcode":379
+            },
+            {
+                "name":"EventResume32",
+                "opcode":544
+            },
+            {
+                "name":"EventResume64",
+                "opcode":815
+            },
+            {
+                "name":"EventResume128",
+                "opcode":900
+            },
+            {
+                "name":"EventResume255",
+                "opcode":244
+            },
+            {
+                "name":"EventResume2Str",
+                "opcode":602
+            },
+            {
+                "name":"EventResume4Str",
+                "opcode":877
+            },
+            {
                 "name":"PlayerSpawn",
                 "opcode":209
             },
@@ -128,6 +168,10 @@
             {
                 "name":"EventFinish",
                 "opcode":740
+            },
+            {
+                "name":"EventResumeStr32",
+                "opcode":813
             },
             {
                 "name":"EventPlay",
@@ -362,7 +406,7 @@
                 "opcode":971
             },
             {
-                "name":"UnMount",
+                "name":"PillionSetDown",
                 "opcode":599
             },
             {
@@ -388,6 +432,10 @@
             {
                 "name":"ExamineSearchInfo",
                 "opcode":965
+            },
+            {
+                "name":"MateriaAttachRequestOffer",
+                "opcode":854
             },
             {
                 "name":"InventoryActionAck",
