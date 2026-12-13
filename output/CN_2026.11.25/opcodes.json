@@ -1060,6 +1060,10 @@
                 "opcode":873
             },
             {
+                "name":"MateriaAttachRequestDetails",
+                "opcode":548
+            },
+            {
                 "name":"EventAction1",
                 "opcode":872
             },

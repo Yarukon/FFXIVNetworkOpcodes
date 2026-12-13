@@ -279,6 +279,7 @@ namespace FFXIVOpcodes.CN
         MeldMateriaRequest = 0x036B,
         RequestRecruitingPartyCount = 0x01A7,
         ContentFinderQueueControl = 0x0369,
+        MateriaAttachRequestDetails = 0x0224,
         EventAction1 = 0x0368,
         EventAction4 = 0x02BC,
         EventAction8 = 0x0078,
