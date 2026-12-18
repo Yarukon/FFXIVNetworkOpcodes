@@ -490,6 +490,94 @@
                 "opcode":196
             },
             {
+                "name":"HousingLogMessage",
+                "opcode":107
+            },
+            {
+                "name":"HousingOccupiedLandInfo",
+                "opcode":533
+            },
+            {
+                "name":"HousingEstateGreeting",
+                "opcode":848
+            },
+            {
+                "name":"HousingShowEstateGuestAccess",
+                "opcode":140
+            },
+            {
+                "name":"HousingEstateTags",
+                "opcode":889
+            },
+            {
+                "name":"HousingShareHolders",
+                "opcode":604
+            },
+            {
+                "name":"SocialActionResult",
+                "opcode":593
+            },
+            {
+                "name":"HousingEvictionPermissions",
+                "opcode":114
+            },
+            {
+                "name":"HousingEntryBanList",
+                "opcode":831
+            },
+            {
+                "name":"RemoveHousingEntryBanResult",
+                "opcode":635
+            },
+            {
+                "name":"HousingSubdivisionSummary",
+                "opcode":485
+            },
+            {
+                "name":"HousingTeleportDestinations",
+                "opcode":747
+            },
+            {
+                "name":"HousingObjectDye",
+                "opcode":721
+            },
+            {
+                "name":"HousingInteriorDetails",
+                "opcode":498
+            },
+            {
+                "name":"FurnitureList",
+                "opcode":372
+            },
+            {
+                "name":"ExteriorFurniturePlaced",
+                "opcode":390
+            },
+            {
+                "name":"InteriorFurniturePlaced",
+                "opcode":600
+            },
+            {
+                "name":"FurnitureTranslatedForObserver",
+                "opcode":243
+            },
+            {
+                "name":"FurnitureBatchTranslatedForObserver",
+                "opcode":307
+            },
+            {
+                "name":"TranslateFurnitureBatchResult",
+                "opcode":298
+            },
+            {
+                "name":"ContentRouletteRoleBonusUpdate",
+                "opcode":650
+            },
+            {
+                "name":"ContentFinderLimitedTimeBonus",
+                "opcode":879
+            },
+            {
                 "name":"CEDirector",
                 "opcode":772
             },
@@ -572,6 +660,14 @@
             {
                 "name":"WorldVisitQueue",
                 "opcode":205
+            },
+            {
+                "name":"CabinetContents",
+                "opcode":770
+            },
+            {
+                "name":"CabinetContentsEx",
+                "opcode":694
             },
             {
                 "name":"GlamourDresserContents",
@@ -940,6 +1036,10 @@
                 "opcode":452
             },
             {
+                "name":"TranslateFurnitureBatch",
+                "opcode":957
+            },
+            {
                 "name":"FinishLoading",
                 "opcode":859
             },
@@ -982,6 +1082,42 @@
             {
                 "name":"SendChatMessage",
                 "opcode":539
+            },
+            {
+                "name":"RenameEstate",
+                "opcode":222
+            },
+            {
+                "name":"SetHousingEstateGreeting",
+                "opcode":595
+            },
+            {
+                "name":"RequestHousingEvictionPermissions",
+                "opcode":824
+            },
+            {
+                "name":"RequestHousingEntryBanList",
+                "opcode":731
+            },
+            {
+                "name":"EvictHousingGuest",
+                "opcode":391
+            },
+            {
+                "name":"RemoveHousingEntryBan",
+                "opcode":857
+            },
+            {
+                "name":"SetHousingExteriorFixtures",
+                "opcode":192
+            },
+            {
+                "name":"SetHousingInteriorFixtures",
+                "opcode":182
+            },
+            {
+                "name":"SetHousingShareHolders",
+                "opcode":265
             },
             {
                 "name":"ClientTrigger",
