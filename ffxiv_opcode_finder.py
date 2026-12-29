@@ -751,6 +751,13 @@ class CallTable:
 
     def index(self, ea):
         maybe = [i["case"] for i in self.content if ea >= i["start"] and ea < i["end"]]
+        # A call signature can point to the entry of a dedicated packet sender.
+        if not maybe:
+            func = ida_funcs.get_func(ea)
+            if func and ea == func.start_ea:
+                senders = {i["case"] for i in self.content if func.start_ea <= i["start"] < func.end_ea}
+                if len(senders) == 1:
+                    return list(senders)
         return list(set(maybe))
 
 
@@ -1476,6 +1483,8 @@ if inventory_action_base is not None:
     extracted_consts["BASE_INVENTORY_ACTION"] = inventory_action_base
 extracted_consts.update(mail_result_consts)
 
+# Chat uses a separate dispatcher. Only include mappings captured on this build.
+chat = config.content.get("ChatOpcodesByBuild", {}).get(f"{Region}_{BuildID}", {})
 opcodes_internal = {
     "version": BuildID,
     "region": Region,
@@ -1483,19 +1492,14 @@ opcodes_internal = {
     "lists": {
         "ServerZoneIpcType": serverzone.content,
         "ClientZoneIpcType": clientzone.content,
+        **chat,
     },
 }
 opcodes = {
-    "version": BuildID,
-    "region": Region,
-    "consts": extracted_consts,
+    **opcodes_internal,
     "lists": {
-        "ServerZoneIpcType": [
-            {"name": i, "opcode": serverzone.content[i]} for i in serverzone.content
-        ],
-        "ClientZoneIpcType": [
-            {"name": i, "opcode": clientzone.content[i]} for i in clientzone.content
-        ],
+        channel: [{"name": name, "opcode": opcode} for name, opcode in entries.items()]
+        for channel, entries in opcodes_internal["lists"].items()
     },
 }
 
@@ -1591,8 +1595,8 @@ ipcs_line += get_enum_textblock("ServerLobbyIpcType", {}, 'ushort', 4)
 ipcs_line += get_enum_textblock("ClientLobbyIpcType", {}, 'ushort', 4)
 ipcs_line += get_enum_textblock("ServerZoneIpcType", serverzone.content, 'ushort', 4)
 ipcs_line += get_enum_textblock("ClientZoneIpcType", clientzone.content, 'ushort', 4)
-ipcs_line += get_enum_textblock("ServerChatIpcType", {}, 'ushort', 4)
-ipcs_line += get_enum_textblock("ClientChatIpcType", {}, 'ushort', 4)
+ipcs_line += get_enum_textblock("ServerChatIpcType", chat.get("ServerChatIpcType", {}), 'ushort', 4)
+ipcs_line += get_enum_textblock("ClientChatIpcType", chat.get("ClientChatIpcType", {}), 'ushort', 4)
 if extracted_consts:
     ipcs_line += get_consts_textblock("Consts", extracted_consts, 'int', 4)
 ipcs_line += ["}"]

@@ -590,8 +590,76 @@
                 "opcode":693
             },
             {
-                "name":"FreeCompanyDialog",
+                "name":"FreeCompanyHeader",
                 "opcode":892
+            },
+            {
+                "name":"FreeCompanyHierarchy",
+                "opcode":500
+            },
+            {
+                "name":"FreeCompanyHierarchySummary",
+                "opcode":504
+            },
+            {
+                "name":"FreeCompanyActivityList",
+                "opcode":607
+            },
+            {
+                "name":"FreeCompanyGreeting",
+                "opcode":128
+            },
+            {
+                "name":"FreeCompanyActions",
+                "opcode":321
+            },
+            {
+                "name":"FreeCompanyShortMessage",
+                "opcode":108
+            },
+            {
+                "name":"FreeCompanyApplicationMessage",
+                "opcode":940
+            },
+            {
+                "name":"FreeCompanyProfile",
+                "opcode":126
+            },
+            {
+                "name":"FreeCompanyProfileText",
+                "opcode":345
+            },
+            {
+                "name":"FreeCompanyEvent",
+                "opcode":328
+            },
+            {
+                "name":"FreeCompanyChestLog",
+                "opcode":292
+            },
+            {
+                "name":"UpdateFreeCompanyCrestAndTag",
+                "opcode":410
+            },
+            {
+                "name":"InviteCharacterResult",
+                "opcode":638
+            },
+            {
+                "name":"InviteUpdate",
+                "opcode":696
+            },
+            {
+                "name":"InviteReplyResult",
+                "opcode":219
+            },
+            {
+                "name":"ChatChannelResult",
+                "opcode":843
+            },
+            {
+                "name":"SetOnlineStatus",
+                "opcode":822
             },
             {
                 "name":"AirshipStatusList",
@@ -706,7 +774,7 @@
                 "opcode":673
             },
             {
-                "name":"FCProfile",
+                "name":"FreeCompanyShortInfo",
                 "opcode":293
             },
             {
@@ -1060,8 +1128,108 @@
                 "opcode":732
             },
             {
-                "name":"SetFreeCompanyGreeting",
+                "name":"SetFreeCompanyProfile",
                 "opcode":412
+            },
+            {
+                "name":"RequestFreeCompanyHierarchy",
+                "opcode":593
+            },
+            {
+                "name":"RequestFreeCompanyHeader",
+                "opcode":757
+            },
+            {
+                "name":"RequestFreeCompanyActivityList",
+                "opcode":297
+            },
+            {
+                "name":"RequestFreeCompanyGreeting",
+                "opcode":822
+            },
+            {
+                "name":"RequestFreeCompanyActions",
+                "opcode":767
+            },
+            {
+                "name":"RequestFreeCompanyApplicationMessage",
+                "opcode":739
+            },
+            {
+                "name":"RequestFreeCompanyProfile",
+                "opcode":981
+            },
+            {
+                "name":"RequestFreeCompanyProfileText",
+                "opcode":612
+            },
+            {
+                "name":"SetFreeCompanyShortMessage",
+                "opcode":295
+            },
+            {
+                "name":"SetFreeCompanyGreeting",
+                "opcode":705
+            },
+            {
+                "name":"CreateFreeCompanyRank",
+                "opcode":252
+            },
+            {
+                "name":"RenameFreeCompanyRank",
+                "opcode":219
+            },
+            {
+                "name":"SetFreeCompanyRankPermissions",
+                "opcode":696
+            },
+            {
+                "name":"SetFreeCompanyRankOrder",
+                "opcode":461
+            },
+            {
+                "name":"DeleteFreeCompanyRank",
+                "opcode":965
+            },
+            {
+                "name":"AssignFreeCompanyRank",
+                "opcode":617
+            },
+            {
+                "name":"RequestFreeCompanyInfo",
+                "opcode":758
+            },
+            {
+                "name":"PurchaseFreeCompanyAction",
+                "opcode":826
+            },
+            {
+                "name":"ManageFreeCompanyAction",
+                "opcode":940
+            },
+            {
+                "name":"SetFreeCompanyCrest",
+                "opcode":886
+            },
+            {
+                "name":"JoinChatChannel",
+                "opcode":990
+            },
+            {
+                "name":"LeaveFreeCompany",
+                "opcode":266
+            },
+            {
+                "name":"ApplyToFreeCompany",
+                "opcode":680
+            },
+            {
+                "name":"CancelFreeCompanyApplication",
+                "opcode":355
+            },
+            {
+                "name":"RemoveFreeCompanyMember",
+                "opcode":638
             },
             {
                 "name":"EquipGearset2",
@@ -1262,6 +1430,26 @@
             {
                 "name":"EventFinish255",
                 "opcode":224
+            }
+        ],
+        "ServerChatIpcType":[
+            {
+                "name":"ChannelMessage",
+                "opcode":101
+            },
+            {
+                "name":"JoinChannelResult",
+                "opcode":200
+            },
+            {
+                "name":"FreeCompanyEvent",
+                "opcode":300
+            }
+        ],
+        "ClientChatIpcType":[
+            {
+                "name":"SendChannelMessage",
+                "opcode":101
             }
         ]
     }
