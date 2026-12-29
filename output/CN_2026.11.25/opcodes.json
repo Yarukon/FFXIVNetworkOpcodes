@@ -50,6 +50,58 @@
                 "opcode":877
             },
             {
+                "name":"HousingZoneInfo",
+                "opcode":809
+            },
+            {
+                "name":"UpdateItem",
+                "opcode":752
+            },
+            {
+                "name":"ContainerInfo",
+                "opcode":245
+            },
+            {
+                "name":"CurrencyCrystalInfo",
+                "opcode":380
+            },
+            {
+                "name":"InventoryTransactionFinish",
+                "opcode":147
+            },
+            {
+                "name":"InventoryTransaction",
+                "opcode":573
+            },
+            {
+                "name":"RetainerMarketPriceEnd",
+                "opcode":152
+            },
+            {
+                "name":"RetainerMarketPrice",
+                "opcode":913
+            },
+            {
+                "name":"RetainerInfoEnd",
+                "opcode":274
+            },
+            {
+                "name":"RetainerInfo",
+                "opcode":197
+            },
+            {
+                "name":"PingSyncReply",
+                "opcode":798
+            },
+            {
+                "name":"CrossRealmListings",
+                "opcode":795
+            },
+            {
+                "name":"CrossRealmListingsOverview",
+                "opcode":179
+            },
+            {
                 "name":"PlayerSpawn",
                 "opcode":209
             },
@@ -442,6 +494,42 @@
                 "opcode":460
             },
             {
+                "name":"RetainerState",
+                "opcode":146
+            },
+            {
+                "name":"RetainerCharaMake",
+                "opcode":691
+            },
+            {
+                "name":"RetainerMarketInventoryUpdate",
+                "opcode":702
+            },
+            {
+                "name":"PlayerRetainerInfo",
+                "opcode":739
+            },
+            {
+                "name":"RetainerSaleHistory",
+                "opcode":682
+            },
+            {
+                "name":"Condition",
+                "opcode":974
+            },
+            {
+                "name":"UpdateMapMarkers4",
+                "opcode":354
+            },
+            {
+                "name":"UpdateMapMarkers16",
+                "opcode":727
+            },
+            {
+                "name":"RemainingGameTime",
+                "opcode":102
+            },
+            {
                 "name":"MarketBoardItemListing",
                 "opcode":355
             },
@@ -488,6 +576,26 @@
             {
                 "name":"WardLandInfo",
                 "opcode":196
+            },
+            {
+                "name":"ApartmentList",
+                "opcode":882
+            },
+            {
+                "name":"CharaHousingLandData",
+                "opcode":536
+            },
+            {
+                "name":"OwnedHousing",
+                "opcode":175
+            },
+            {
+                "name":"HousingEstateName",
+                "opcode":131
+            },
+            {
+                "name":"HouseList",
+                "opcode":949
             },
             {
                 "name":"HousingLogMessage",
@@ -922,6 +1030,18 @@
             {
                 "name":"LogOut",
                 "opcode":554
+            },
+            {
+                "name":"RequestPlayerRetainerInfo",
+                "opcode":271
+            },
+            {
+                "name":"RequestRetainerSaleHistory",
+                "opcode":360
+            },
+            {
+                "name":"SendRetainerCharaMake",
+                "opcode":869
             },
             {
                 "name":"RequestMarketBoardItems",
@@ -1398,6 +1518,10 @@
             {
                 "name":"EventAction255",
                 "opcode":902
+            },
+            {
+                "name":"EventFinishText",
+                "opcode":410
             },
             {
                 "name":"EventFinish1",

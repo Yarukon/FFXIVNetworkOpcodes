@@ -768,7 +768,7 @@ class ServerZoneIpcType:
         self.content = {}
         self.table = SwitchTable(self.config["__init__"]["ProcessZonePacketDown"])
         del self.config["__init__"]["ProcessZonePacketDown"]
-        self.find_event_resume(self.config["__init__"])
+        self.find_virtual_packets(self.config["__init__"])
         self.funcs = {}
         for func in self.config["__init__"]:
             if self.config["__init__"][func]:
@@ -793,13 +793,30 @@ class ServerZoneIpcType:
                     argv = self.config[name]["Param"]
                     self.find_in_simple(func, argv, name)
 
-    def find_event_resume(self, init):
+    def find_virtual_packets(self, init):
         # The zone switch merges capacities. The second dispatcher keeps a vtable slot per packet.
         dispatch = init.pop("ZoneDownVirtualDispatch")
-        groups = (
-            (init.pop("EventResumeCase"), "EventResume{}", (2, 4, 8, 16, 32, 64, 128, 255)),
-            (init.pop("EventResumeNumStrCase"), "EventResume{}Str", (2, 4)),
-        )
+        virtual_cases = {
+            name: init.pop(name + "Case")
+            for name in ("HousingZoneInfo", "PingSyncReply", "CrossRealmListings", "CrossRealmListingsOverview")
+        }
+        groups = [
+            (init.pop("EventResumeCase"), tuple(range(8)), tuple(f"EventResume{n}" for n in (2, 4, 8, 16, 32, 64, 128, 255))),
+            (init.pop("EventResumeNumStrCase"), (0, 2), ("EventResume2Str", "EventResume4Str")),
+        ]
+        # Four consecutive case bodies forward the whole packet to inventory batch handlers.
+        # Names within each group follow vtable order, independent of opcode numbering.
+        # The last item variant shares the dispatcher but has no confirmed name.
+        batch = init.pop("InventoryBatchCase")
+        if batch:
+            for indices, names in (
+                ((0, 1, 4, 8), ("UpdateItem", "ContainerInfo", "CurrencyCrystalInfo", None)),
+                ((0, 1), ("InventoryTransactionFinish", "InventoryTransaction")),
+                ((0, 1), ("RetainerMarketPriceEnd", "RetainerMarketPrice")),
+                ((0, 1), ("RetainerInfoEnd", "RetainerInfo")),
+            ):
+                groups.append((batch, indices, names))
+                batch = idc.next_head(find_next_insn(batch, "jmp"))
         if not dispatch:
             return
         jump = find_next_insn(dispatch, "jmp")
@@ -809,7 +826,7 @@ class ServerZoneIpcType:
             return
         cases = ida_xref.calc_switch_cases(jump, info)
         targets = {op: cases.targets[i] for i, values in enumerate(cases.cases) for op in values}
-        for case_ea, pattern, capacities in groups:
+        for case_ea, indices, names in groups:
             if not case_ea:
                 continue
             group = {entry["case"] for entry in self.table.content if entry["start"] == case_ea}
@@ -818,17 +835,26 @@ class ServerZoneIpcType:
                 tail = find_next_insn(targets[opcode], "jmp", 4)
                 if tail != idc.BADADDR and idc.get_operand_type(tail, 0) == idaapi.o_displ:
                     slots[idc.get_operand_value(tail, 0)] = opcode
-            # The two string variants have an unrelated packet between their slots.
             offsets = sorted(slots)
-            if len(group) != len(capacities) or len(slots) != len(capacities) or (
-                len(slots) == 8 and offsets[-1] - offsets[0] != 7 * 8
+            if len(group) != len(names) or len(offsets) != len(names) or any(
+                offset - offsets[0] != index * 8 for index, offset in zip(indices, offsets)
             ):
-                errors["IndexFailed"].extend(pattern.format(n) for n in capacities)
+                errors["IndexFailed"].extend(name for name in names if name)
                 continue
-            for capacity, offset in zip(capacities, offsets):
-                name = pattern.format(capacity)
-                self.content[name] = slots[offset]
-                print(f"Opcode 0x{slots[offset]:03x}: {name} (vtable+0x{offset:x})")
+            for name, offset in zip(names, offsets):
+                if name:
+                    self.content[name] = slots[offset]
+                    print(f"Opcode 0x{slots[offset]:03x}: {name} (vtable+0x{offset:x})")
+
+        for name, case_ea in virtual_cases.items():
+            if not case_ea:
+                continue
+            matches = [op for op, target in targets.items() if target == case_ea]
+            if len(matches) == 1:
+                self.content[name] = matches[0]
+                print(f"Opcode 0x{matches[0]:03x}: {name} (virtual case@{case_ea:x})")
+            else:
+                errors["IndexFailed"].append(name)
 
     def find_in_simple(self, func, argv, name):
         if func not in self.funcs:

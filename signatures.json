@@ -36,6 +36,11 @@
       },
       "EventResumeCase": "0F B6 ? 17 4C 8D ? 18 44 0F B6 ? 16 0F B7 ? 14 8B ? 10 88 44 24 20 E8",
       "EventResumeNumStrCase": "0F B6 ? 17 48 8D ? 38 44 0F B6 ? 16 4C 8D ? 18 0F B7 ? 14",
+      "HousingZoneInfoCase": "48 8B 01 4D 8D 4A 10 48 FF 60 40 48 8B 01 4D 8D 4A 10 48 FF 60 48",
+      "InventoryBatchCase": "48 8B D7 8B CE E8 ? ? ? ? E9 ? ? ? ? 48 8B D7 8B CE E8 ? ? ? ? E9 ? ? ? ? 48 8B D7 8B CE E8 ? ? ? ? E9 ? ? ? ? 48 8B D7 8B CE E8 ? ? ? ? E9 ? ? ? ? 48 8D 57 10",
+      "PingSyncReplyCase": "48 8B 01 4D 8D 4A 10 48 FF 60 28 48 8B 01 4D 8D 4A 10 48 FF 60 30",
+      "CrossRealmListingsCase": "48 8B 01 4D 8D 4A 10 48 FF A0 E8 00 00 00 48 8B 01 4D 8D 4A 10 48 FF A0 F0 00 00 00",
+      "CrossRealmListingsOverviewCase": "48 8B 01 4D 8D 4A 10 48 FF A0 28 01 00 00 48 8B 01 4D 8D 4A 10 48 FF A0 30 01 00 00",
       "ZoneDownVirtualDispatch": "49 8B 40 10 4C 8B 50 38 41 0F B7 42 02 83 C0 ? 3D ? ? ? ? 0F 87 ? ? ? ? 4C 8D 1D",
       "EventPlay": {
         "Signature": "E8 ? ? ? ? 0F B6 ? 28 48 8D ? 2C 4C 8B ? 20 44 0F B7 ? 1C",
@@ -320,6 +325,15 @@
     "ExamineSearchInfo": "40 53 48 83 EC 20 48 8B 0D ? ? ? ? 48 8B DA E8 ? ? ? ? 48 85 C0 74 37",
     "MateriaAttachRequestOffer": "40 53 55 57 48 83 EC ? 41 8B 50 50 48 8B D9 48 8D 0D ? ? ? ? 49 8B E8 E8",
     "InventoryActionAck": "48 89 5C 24 ? 57 48 ? ? ? 48 ? ? ? ? ? ? 48 ? ? 41 ? ? ? ? 48",
+    "RetainerState": "4C 8B F6 48 C1 EE 38 40 80 E6 0F 49 C1 EE 3F 83 7F 10 00",
+    "RetainerCharaMake": "0F B6 0B 48 8D 54 24 ? 0F 10 43 01 0F B7 43 19 F2 0F 10 4B 11 88 4C 24 ?",
+    "RetainerMarketInventoryUpdate": "48 8B C8 48 8B 10 FF 52 40 80 88 ? ? ? ? 04 48 83 C4 28 C3",
+    "PlayerRetainerInfo": "BA 0B 00 00 00 E8 ? ? ? ? 48 85 C0 74 ? 41 B8 0A 00 00 00 48 8B D3 48 8B C8 48 83 C4 20 5B E9",
+    "RetainerSaleHistory": "48 83 C3 1A 83 7B EE 00 0F 84 ? ? ? ? 44 8B 43 F2 8D 55 FE 48 8B CF",
+    "Condition": "48 C1 E8 03 49 8B CC 42 84 3C 38 41 0F 95 C0 E8 ? ? ? ? FF C6 40 D0 C7",
+    "UpdateMapMarkers4": "0F B6 47 10 4C 8D 4F 44 4C 8D 47 34 48 89 44 24 20 48 8D 57 24 48 8D 4F 14",
+    "UpdateMapMarkers16": "0F B6 47 10 4C 8D 8F D4 00 00 00 4C 8D 87 94 00 00 00 48 89 44 24 20 48 8D 57 54",
+    "RemainingGameTime": "81 7F 10 10 0E 00 00 0F 87 ? ? ? ? 81 7F 14 80 51 01 00 0F 87",
     "MarketBoardItemListing": "E8 ? ? ? ? 48 85 C0 74 ? 4C 8B 00 48 8B D3 48 8B C8 48 83 C4 ? 5B 49 FF 60 ? 48 83 C4 ? 5B C3 CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC 40 53",
     "MarketBoardItemListingCount": "48 89 5C 24 ? 48 89 6C 24 ? 56 57 41 ? 48 ? ? ? ? ? ? 48 ? ? ? ? ? ? 48 ? ? 48 89 84 24 ? ? ? ? 48 ? ? 0F ? ? 48",
     "MarketBoardItemListingHistory": "40 ? 41 ? 48 ? ? ? 83 ? ? 4C ? ? 48 ? ? 0F 84",
@@ -335,6 +349,11 @@
     "UpdateInventorySlot": "48 89 5C 24 ? 57 48 ? ? ? ? ? ? 48 ? ? ? ? ? ? 48 ? ? 48 89 44 24 ? 0F ? ? ? 48",
     "UpdateSearchInfo": "48 89 5C 24 18 57 48 83 EC ? 48 8B 0D ? ? ? ?",
     "WardLandInfo": "E8 ? ? ? ? 41 ? ? ? 48 ? ? ? 44 89 6C 24",
+    "ApartmentList": "48 83 79 10 00 48 8B DA 75 ? 48 83 79 08 00 74 ? 0F B6 42 08 48 8B 0D ? ? ? ? C0 E8 07",
+    "CharaHousingLandData": "84 C0 0F 84 ? ? ? ? 3C 03 0F 84 ? ? ? ? 3C 01 75 ? 48 8B 41 08",
+    "OwnedHousing": "48 8B 09 48 8B 15 ? ? ? ? 48 89 0D ? ? ? ? 45 0F B6 46 08 41 0F B6 C0 24 01",
+    "HousingEstateName": "F6 81 ? ? ? ? 01 48 8B FA 48 8B 1A 4C 8B E9 48 89 9C 24 ? ? ? ? 74 ? BA FF FF FF FF",
+    "HouseList": "49 8B 00 49 8B D8 4C 8B B9 ? ? ? ? 48 8B F1 48 89 81 ? ? ? ? 41 0F B6 50 09",
     "HousingLogMessage": "48 8D 51 0C 48 8B F9 48 8D 4D ? E8 ? ? ? ? 33 F6 33 D2 41 B8 ? ? ? ? 48 89 75",
     "HousingOccupiedLandInfo": "8B 02 48 8B D9 48 C1 E8 16 B9 FF 03 00 00 66 23 C1 48 8B FA 66 FF C8 B9 FF 01 00 00",
     "HousingEstateGreeting": "F6 81 ? ? ? ? 01 4C 8B F2 48 89 AC 24 ? ? ? ? 48 8B F1 48 8B 2A 74 ? BA FF FF FF FF",
@@ -457,6 +476,12 @@
     "Disconnected": "C7 44 24 ? ? ? ? ? 45 33 C0 48 C7 44 24 ? ? ? ? ? C6 44 24 ? ? E8 ? ? ? ? 48 8B 8E",
     "PartyLeave": "C7 44 24 ? ? ? ? ? 45 33 C0 48 C7 44 24 ? ? ? ? ? 48 8D 54 24 ? C7 44 24 ? ? ? ? ? 48 8B CB",
     "LogOut": "C7 44 24 ? ? ? ? ? 45 33 C0 48 C7 44 24 ? ? ? ? ? 48 8D 54 24 ? C6 44 24 ? ? C6 44 24 ? ? E8 ? ? ? ? 48 8B 8C 24 ? ? ? ? 48 33 CC E8 ? ? ? ? 48 81 C4 ? ? ? ? C3 32 C0 48 8B 8C 24 ? ? ? ? 48 33 CC E8 ? ? ? ? 48 81 C4 ? ? ? ? C3 CC CC CC CC CC CC CC CC CC CC CC CC CC CC 48 83 EC",
+    "RequestPlayerRetainerInfo": {
+      "Signature": "E8 ? ? ? ? 83 63 48 FE 8B 43 38 83 E8 03 83 F8 01 77 ? 45 33 C9",
+      "Type": "Call"
+    },
+    "RequestRetainerSaleHistory": "48 8B 8B ? ? ? ? 48 8D 54 24 ? 48 89 4C 24 ? 45 33 C9 48 8B C8 C7 44 24 ? ? ? ? ? 45 33 C0 48 C7 44 24 ? 18 00 00 00 E8",
+    "SendRetainerCharaMake": "C7 44 24 ? ? ? ? ? 48 C7 44 24 ? 30 00 00 00 0F 10 00 0F 11 44 24 41 F2 0F 10 48 10 F2 0F 11 4C 24 51",
     "RequestMarketBoardItems": "C7 44 24 ? ? ? ? ? 48 C7 44 24 ? ? ? ? ? 89 7C 24 ? 88 44 24",
     "GMCommandName": "C7 44 24 ? ? ? ? ? 48 C7 44 24 ? ? ? ? ? 89 6C 24 ? 89 7C 24 ? 66 89 74 24",
     "PartyDisband": "C7 44 24 ? ? ? ? ? 45 33 C0 48 C7 44 24 ? ? ? ? ? 48 8D 54 24 ? C7 44 24 ? ? ? ? ? 48 8B C8 E8 ? ? ? ? B0",
@@ -703,6 +728,10 @@
     "EventAction255": {
       "Function": "EventAction",
       "Param": 255
+    },
+    "EventFinishText": {
+      "Pattern": "C7 44 24 ? ? ? ? ? 48 8B C8 0F 10 4B 10 48 C7 44 24 ? 58 00 00 00 0F 11 44 24 ? 44 89 7C 24 ?",
+      "ReadOffset": 4
     },
     "EventFinish1": {
       "Function": "EventFinish",
